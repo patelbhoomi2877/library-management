@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="stats">
+  <div class="card stat"><b>{{ stats.books }}</b>Total Book Copies</div>
+  <div class="card stat"><b>{{ stats.members }}</b>Members</div>
+  <div class="card stat"><b>{{ stats.issued }}</b>Currently Issued</div>
+  <div class="card stat"><b class="{{ 'late' if stats.overdue }}">{{ stats.overdue }}</b>Overdue</div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Issue / Return</h2>
+<div class="card">
+  <form class="inline" method="post" action="{{ url_for('issue_book') }}">
+    <select name="book_id" required>
+      <option value="">Select book</option>
+      {% for b in books %}<option value="{{ b.id }}">{{ b.title }}</option>{% endfor %}
+    </select>
+    <select name="member_id" required>
+      <option value="">Select member</option>
+      {% for m in members %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+    </select>
+    <button>Issue Book</button>
+  </form>
+  <small>Loan period: 14 days. Late fine: Rs. {{ fine_rate }} per day.</small>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th><th></th></tr>
+    {% for i in issues %}
+    <tr>
+      <td>{{ i.title }}</td><td>{{ i.name }}</td><td>{{ i.issue_date }}</td><td>{{ i.due_date }}</td>
+      <td>
+        {% if i.return_date %}Returned {{ i.return_date }}{% if i.fine %} (Fine Rs. {{ i.fine }}){% endif %}
+        {% elif i.due_date < today %}<span class="late">Overdue</span>
+        {% else %}Issued{% endif %}
+      </td>
+      <td>{% if not i.return_date %}
+        <form method="post" action="{{ url_for('return_book', issue_id=i.id) }}"><button>Return</button></form>
+      {% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="6">No records yet.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

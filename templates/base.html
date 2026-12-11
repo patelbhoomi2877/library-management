@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title>
+  <style>
+    body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#222}
+    nav{background:#1f3a5f;padding:14px 24px;display:flex;gap:20px;align-items:center}
+    nav a{color:#fff;text-decoration:none;font-weight:500}
+    nav .brand{font-size:1.15rem;margin-right:auto}
+    main{max-width:960px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border-radius:8px;padding:18px;margin-bottom:18px;box-shadow:0 1px 3px #0001}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:8px;border-bottom:1px solid #e5e7eb;font-size:.92rem}
+    input,select,button{padding:8px;border:1px solid #ccc;border-radius:6px;font-size:.92rem}
+    button{background:#1f3a5f;color:#fff;border:0;cursor:pointer}
+    button.danger{background:#b3261e}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+    .stat{text-align:center}.stat b{display:block;font-size:2rem;color:#1f3a5f}
+    .flash{padding:10px 14px;border-radius:6px;margin-bottom:14px}
+    .flash.success{background:#e3f4e8}.flash.error{background:#fde7e7}
+    form.inline{display:flex;gap:8px;flex-wrap:wrap}
+    .late{color:#b3261e;font-weight:600}
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">📚 Library Management</span>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('books') }}">Books</a>
+    <a href="{{ url_for('members') }}">Members</a>
+    <a href="{{ url_for('issues') }}">Issue / Return</a>
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
